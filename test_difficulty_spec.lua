@@ -31,9 +31,14 @@ local SHAPES = {
     { id = "9x9",   seeds = 8, max_secs = 6 },
     { id = "12x12", seeds = 3, max_secs = 15 },
     { id = "16x16", seeds = 4, max_secs = 30 },
+    -- The extra rules (9x9 only), given to the solver as cell constraints.
+    { id = "9x9 antiknight", grid = "9x9", rule = "antiknight", seeds = 8, max_secs = 8 },
+    { id = "9x9 antiking",   grid = "9x9", rule = "antiking",   seeds = 8, max_secs = 8 },
 }
 local function newBoard(shape)
-    return Mod.SudokuBoard:new(Mod.getGridConfig(shape.id))
+    local b = Mod.SudokuBoard:new(Mod.getGridConfig(shape.grid or shape.id))
+    b.rule = shape.rule or "classic"
+    return b
 end
 -- Board fields besides the digits that a seed must reproduce.
 local DECOR = {}
@@ -69,7 +74,7 @@ local function run(shape, level)
         b:generate(level, lcg(seed * 7919 + 11))
         local secs = os.clock() - t0
         local res = LS.solve(b.puzzle, b.n, b.box_rows, b.box_cols, extraRegions(b),
-                             { max_tier = LS.DIFFICULTY_TIER[level] })
+                             { max_tier = LS.DIFFICULTY_TIER[level], cons = b:getConstraints() })
         local clues = 0
         for r = 1, b.n do
             for c = 1, b.n do
@@ -126,7 +131,9 @@ describe(GAME .. " difficulty", function()
                     -- Deduction alone implies one solution; count it outright
                     -- where that is cheap (the counter's slow path for extra
                     -- regions takes minutes on some Expert grids).
-                    if b.n <= 9 and not extraRegions(b) then
+                    -- (Not with a rule: the plain counter ignores it;
+                    -- sudoku-common's test_constraints_spec.lua counts with it.)
+                    if b.n <= 9 and not extraRegions(b) and not b:getConstraints() then
                         assert.are.equal(1, PG.countSolutions(b.puzzle, 2, b.n, b.box_rows,
                                                               b.box_cols, extraRegions(b)))
                     end

@@ -194,4 +194,74 @@ describe("SudokuBoard", function()
             assert.is_false(b:load({}))
         end)
     end)
+
+    describe("extra rules (9x9)", function()
+        local LS = require("logic_solver")
+        local STEPS = {
+            antiknight = { { 1, 2 }, { 2, 1 }, { 1, -2 }, { 2, -1 } },
+            antiking   = { { 1, 1 }, { 1, -1 } },
+        }
+
+        local function ruled(rule, level, seed)
+            math.randomseed(seed)
+            local b = SudokuBoard:new(getGridConfig("9x9"))
+            b.rule = rule
+            b:generate(level, math.random)
+            return b
+        end
+
+        it("the solution keeps the rule, and the puzzle needs it", function()
+            for rule, steps in pairs(STEPS) do
+                for seed = 1, 3 do
+                    local b = ruled(rule, "hard", seed)
+                    assert.are.equal(rule, b.rule)
+                    for r = 1, 9 do
+                        for c = 1, 9 do
+                            for _, d in ipairs(steps) do
+                                local r2, c2 = r + d[1], c + d[2]
+                                if r2 <= 9 and c2 >= 1 and c2 <= 9 then
+                                    assert.are_not.equal(b.solution[r][c], b.solution[r2][c2], rule)
+                                end
+                            end
+                        end
+                    end
+                    assert.is_true(LS.solve(b.puzzle, 9, 3, 3, nil, { cons = b:getConstraints() }).solved)
+                    assert.is_false(LS.solve(b.puzzle, 9, 3, 3, nil, {}).solved, rule .. " seed " .. seed)
+                end
+            end
+        end)
+
+        it("flags two cells a knight's move apart holding the same digit", function()
+            local b = ruled("antiknight", "expert", 4)
+            for r = 1, 8 do
+                for c = 1, 7 do
+                    if b.puzzle[r][c] == 0 and b.puzzle[r + 1][c + 2] == 0 then
+                        b.user[r][c], b.user[r + 1][c + 2] = 5, 5
+                        b:recalcConflicts()
+                        assert.is_true(b:isConflict(r, c))
+                        assert.is_true(b:isConflict(r + 1, c + 2))
+                        return
+                    end
+                end
+            end
+            error("no free knight pair")
+        end)
+
+        it("round-trips the rule; other sizes and old saves are classic", function()
+            local b = ruled("antiking", "easy", 5)
+            local b2 = SudokuBoard:new()
+            assert.is_true(b2:load(b:serialize()))
+            assert.are.equal("antiking", b2.rule)
+            local data = b:serialize()
+            data.rule = nil
+            local b3 = SudokuBoard:new()
+            assert.is_true(b3:load(data))
+            assert.are.equal("classic", b3.rule)
+            assert.is_nil(b3:getConstraints())
+            local small = SudokuBoard:new(getGridConfig("6x6"))
+            small.rule = "antiknight"
+            small:generate("easy", math.random)
+            assert.are.equal("classic", small.rule)
+        end)
+    end)
 end)

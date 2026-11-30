@@ -15,6 +15,7 @@ Fill the 9×9 grid with digits 1–9. Each row, each column, and each 3×3 box m
 
 - **Five grid sizes** — 4×4, 6×6, 9×9, 12×12 and 16×16 (digits 10–16 shown as A–G)
 - **Four difficulty levels** — Easy, Medium, Hard and Expert, each guaranteeing the grid is solvable by pure deduction with no guessing
+- **Extra rules on 9×9** — Anti-knight (no two equal digits a knight's move apart) or Anti-king (none touching diagonally), still solved by deduction alone
 - **Landscape support** — buttons displayed to the right of the grid in landscape orientation
 - **Note mode** — pencil in candidate digits as small annotations
 - **Digit completion** — a digit button is greyed out once all its instances are placed

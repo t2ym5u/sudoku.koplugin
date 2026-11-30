@@ -66,4 +66,11 @@ return {
     ["an X-Wing"] = { fr = "un X-Wing", es = "un X-Wing", de = "ein X-Wing" },
     ["an XY-Wing"] = { fr = "un XY-Wing", es = "un XY-Wing", de = "ein XY-Wing" },
     ["locked candidates"] = { fr = "des candidats verrouillés", es = "candidatos bloqueados", de = "blockierte Kandidaten" },
+    ["Rule"] = { fr = "Règle", es = "Regla", de = "Regel" },
+    ["Rule: %1"] = { fr = "Règle : %1", es = "Regla: %1", de = "Regel: %1" },
+    ["Classic sudoku"] = { fr = "Sudoku classique", es = "Sudoku clásico", de = "Klassisches Sudoku" },
+    ["Anti-knight"] = { fr = "Anti-cavalier", es = "Anticaballo", de = "Anti-Springer" },
+    ["Anti-king"] = { fr = "Anti-roi", es = "Antirrey", de = "Anti-König" },
+    ["the anti-knight rule"] = { fr = "la règle anti-cavalier", es = "la regla anticaballo", de = "die Anti-Springer-Regel" },
+    ["the anti-king rule"] = { fr = "la règle anti-roi", es = "la regla antirrey", de = "die Anti-König-Regel" },
 }

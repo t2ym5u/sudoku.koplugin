@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.9.0] - 2026-11-30
+
+### Added
+- Rule menu on 9×9 (not in the Daily Challenge): Classic, Anti-knight (two
+  cells a knight's move apart never hold the same digit) or Anti-king (two
+  cells touching diagonally never do). The solution is filled with the
+  rule and the solver reads it, so every grid is still solved by reasoning
+  alone; about 37, 28, 22 and 16-20 given digits from Easy to Expert. Check
+  flags the rule's conflicts, and hints name it. Classic grids are dealt
+  exactly as before. Needs sudoku-common 1.14.0.
+
 ## [2.8.6] - 2026-11-26
 
 ### Changed
