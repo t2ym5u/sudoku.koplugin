@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.10.0] - 2026-12-09
+
+### Added
+- Records (menu → Records), from sudoku-common: grids solved and the streak
+  of days with a solve; a grid solved with a hint or the solution shown does
+  not count. The Daily Challenge solved is reported to the Dashboard, which
+  marks it done on the solve rather than on launch (`reports_solves`).
+
+### Changed
+- Picks up sudoku-common 1.15.0: Records (puzzles solved, best times,
+  streaks), Daily Challenge solves counted, and the shared Display setting.
+
+
 ## [2.9.0] - 2026-11-30
 
 ### Added

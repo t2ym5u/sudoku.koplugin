@@ -68,6 +68,10 @@ local PLUGIN_ID = "sudoku"
 local Sudoku = WidgetContainer:extend{
     name        = "sudoku",
     is_doc_only = false,
+    -- Tells the Dashboard that a solved Daily Challenge is reported back
+    -- (sudoku-common's BaseScreen, through puzzle_stats.lua), so its tile is
+    -- marked done on the solve rather than on launch.
+    reports_solves = true,
 }
 
 function Sudoku:ensureSettings(path_only)
