@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.10.2] - 2026-12-09
+
+### Changed
+- Picks up sudoku-common 1.17.0: in the board zoom several short drags add
+  up.
+
 ## [2.10.1] - 2026-12-09
 
 ### Changed
